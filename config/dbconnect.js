@@ -1,6 +1,6 @@
 let mongoose=require('mongoose')
 let connectDB=()=>{
-    mongoose.connect('mongodb://localhost:27017/LibraryManagementSystem')  
+    mongoose.connect(process.env.MONGODB_URI)  
     .then(()=>console.log('Database Connection Success'))
     .catch((err)=>console.log('Database Error: '+err))
 }

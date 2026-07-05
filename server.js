@@ -1,6 +1,7 @@
 const express=require('express');
 const app=express();
 const connectDB=require('./config/dbconnect.js');
+require("dotenv").config();
 
 
 app.set('view engine','ejs')
@@ -20,6 +21,8 @@ app.use('/css',express.static(__dirname + '/node_modules/bootstrap/dist/css'));
 app.use((req,res)=>{
     res.status(404).render('invalid_route');
 });
-app.listen(5045,()=>{
-    console.log("server is running on http://localhost//5045")
+
+const PORT = process.env.PORT || 1080;
+app.listen(PORT,()=>{
+    console.log(`server is running on http://localhost:${PORT}`)
 });

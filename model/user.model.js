@@ -3,13 +3,13 @@ const mongoose=require('mongoose')
 const userSchema=new mongoose.Schema({
     name:{
         type:String,
-        unique:true,
+        // unique:true,
         required:true
     },
 
     email:{
         type:String,
-        unique:true,
+        // unique:true,
         required:true
     },
 
@@ -18,10 +18,10 @@ const userSchema=new mongoose.Schema({
         required:true
     },
 
-    role:{
-        type:String,
-        enum:['student','admin'],
-        default:'student'        
+    role: {
+    type: String,
+    enum: ['student', 'admin'],
+    default: 'student'
     },
 
     created:{

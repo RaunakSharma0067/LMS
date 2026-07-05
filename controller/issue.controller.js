@@ -8,8 +8,11 @@ let issueBook = async(req,res)=>{
 
         let bookId = req.params.id;
 
-        let student = await User.findOne({role:'student'});
-
+        // let student = await User.findOne({role:'student'});
+        let student = await User.findById(req.cookies.userId);
+        console.log(req.cookies);
+        console.log(req.cookies.userId);
+        console.log(req.params.id);
         await Issue.create({
             student: student._id,
             book: bookId
@@ -28,6 +31,31 @@ let issueBook = async(req,res)=>{
     }
 }
 
+let returnBook = async (req, res) => {
+    try {
+
+        let bookId = req.params.id;
+
+        // Quantity +1
+        await Book.findByIdAndUpdate(bookId, {
+            $inc: { quantity:1 }
+        });
+
+        // Issue record delete
+        await Issue.findOneAndDelete({
+            book: bookId,
+            student: req.cookies.userId
+        });
+
+        return res.render("bookreturned");
+
+    } catch (err) {
+        return res.send(err.message);
+    }
+};
+
 module.exports = {
-    issueBook
+    issueBook,
+    returnBook
+
 }

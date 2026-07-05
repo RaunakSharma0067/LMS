@@ -6,7 +6,6 @@ let addBookPage = (req,res)=>{
 
 let addBook = async(req,res)=>{
     await Book.create(req.body);
-
     res.render('success');
 }
 

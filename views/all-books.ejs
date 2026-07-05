@@ -27,7 +27,8 @@
                         <th>Author</th>
                         <th>Category</th>
                         <th>Quantity</th>
-                        <th>Action</th>
+                        <th>Add Book</th>
+                        <th>Return Book</th>
                     </tr>
                 </thead>
 
@@ -40,11 +41,19 @@
                             <td><%= book.author %></td>
                             <td><%= book.category %></td>
                             <td><%= book.quantity %></td>
+                            
 
                             <td>
                                 <a href="/issue-book/<%= book._id %>"
                                    class="btn btn-success btn-sm">
                                    Issue Book
+                                </a>
+                            </td>
+
+                            <td>
+                                <a href="/return-book/<%= book._id %>"
+                                   class="btn btn-success btn-sm">
+                                   Return Book
                                 </a>
                             </td>
                         </tr>
