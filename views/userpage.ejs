@@ -5,19 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard</title>
 
-    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-<center>
-    <h1>
-        hello user welcome in user page
-    </h1>
-    <a href="">Get a Book</a>
-    <a href="">View Issued Books</a>
-    <a href="">View Fine</a>
 
+<body class="bg-light">
 
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
 
-</center>
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white text-center">
+            <h2>Student Dashboard</h2>
+        </div>
+
+        <div class="card-body text-center">
+
+            <h3 class="mb-4">
+                Welcome To Library Management System
+            </h3>
+
+            <p class="text-muted">
+                Manage your books, view issued books and track fines.
+            </p>
+
+            <div class="row mt-4">
+
+                <div class="col-md-6 mb-3">
+                    <a href="/show-book" class="btn btn-success w-100 p-3">
+                        📚 Issue Book
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="view-issued-books" class="btn btn-primary w-100 p-3">
+                        📖 Return Book
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-warning w-100 p-3">
+                        📋 View Issued Books
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-danger w-100 p-3">
+                        ₹ View Fine
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer text-center text-muted">
+            Library Management System © 2026
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
+
 </body>
 </html>

@@ -4,12 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
-    <center>
-        <h1>Hello Admin Welcome In Admin Page</h1>
-        <a href="">Add,remove,rename Book</a>
-        <a href="">View Issued Books</a>
-        <a href="">View Total Available Books</a>
-        <a href="">Calculate Fine</a>
-    </center>
-    </body>
+</head>
+
+<body class="bg-light">
+
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-dark text-white text-center">
+            <h2>Admin Dashboard</h2>
+        </div>
+
+        <div class="card-body text-center">
+
+            <h3 class="mb-3">
+                Welcome Admin
+            </h3>
+
+            <p class="text-muted mb-4">
+                Manage books, students, issued books and library records.
+            </p>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <a href="/show-book" class="btn btn-primary w-100 p-3">
+                        📚 View All Books
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="/add-book" class="btn btn-success w-100 p-3">
+                        ➕ Add New Book
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-warning w-100 p-3">
+                        ✏️ Edit Books
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-danger w-100 p-3">
+                        🗑️ Delete Books
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-info w-100 p-3">
+                        📋 View Issued Books
+                    </a>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <a href="#" class="btn btn-secondary w-100 p-3">
+                        ₹ Calculate Fine
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer text-center text-muted">
+            Library Management System © 2026
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
+
+</body>
 </html>
